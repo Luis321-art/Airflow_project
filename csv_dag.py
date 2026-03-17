@@ -20,7 +20,7 @@ default_args = {
 def save_to_db():
     postgres_hook = PostgresHook(postgres_conn_id='postgres_default')
     data = pd.read_csv("/root/airflow/dags/csv/Ecommerce_public.csv")
-    for index, row in data.iterrows():  # Обратите внимание на iterrows(), чтобы получать индекс и ряд
+    for index, row in data.iterrows():  
         postgres_hook.run(
             """
             INSERT INTO public.ecommerce_public (category, final_price) 
